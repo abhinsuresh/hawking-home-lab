@@ -7,7 +7,7 @@ A rebuild guide for a Dell Wyse 5070 running Debian, Home Assistant, and self-ho
 | Component | Current setup |
 | --- | --- |
 | Host | Debian with ifupdown and DHCP. The SSD holds the OS and service data. The HDD mounts at `/mnt/storage`. |
-| Home Assistant | Docker image `ghcr.io/home-assistant/home-assistant:stable`, host networking, privileged mode, a writable config bind mount at `/config`, and read-only `/run/dbus`. Restarts unless stopped. |
+| Home Assistant | Managed using Docker Compose at `~/docker/homeassistant/compose.yaml`. Uses image `ghcr.io/home-assistant/home-assistant:stable`, host networking, privileged mode, writable bind mount `/PATH_TO_YOUR_CONFIG:/config`, and read-only `/run/dbus`. Timezone is `America/New_York`. Restarts unless stopped. HTTP and reverse proxy settings are managed through the Home Assistant UI. |
 | Matter Server | Docker image `ghcr.io/home-assistant-libs/python-matter-server:stable`, host networking, and an external volume at `/data`. The PAA root certificate directory is `/data/credentials`. A systemd unit starts Compose. Docker restart policy is `no`. |
 | Wyoming Piper | Docker image `rhasspy/wyoming-piper:latest`, bridge networking, TCP `10200`, named volume `piper-data` at `/data`, and voice `en_US-lessac-medium`. Restarts unless stopped. |
 | Wyoming Whisper | Docker image `rhasspy/wyoming-whisper:latest`, bridge networking and TCP `10300`. The running container has no explicit startup arguments or mounts. Restarts unless stopped. |
